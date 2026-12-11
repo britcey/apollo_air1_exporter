@@ -17,7 +17,7 @@ RUN VERSION="${VERSION:-$(cat VERSION)}" \
     -ldflags "-s -w -X github.com/prometheus/common/version.Version=$VERSION -X github.com/prometheus/common/version.Revision=$REVISION -X github.com/prometheus/common/version.Branch=$BRANCH -X github.com/prometheus/common/version.BuildUser=$BUILD_USER -X github.com/prometheus/common/version.BuildDate=$BUILD_DATE" \
     -o /out/apollo_air1_exporter .
 
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 # OCI labels for GitHub Container Registry
 LABEL org.opencontainers.image.source=https://github.com/britcey/apollo_air1_exporter
